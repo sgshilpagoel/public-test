@@ -1,44 +1,1385 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My First GitHub Page</title>
+  <title>EarningsScope — AMFI Top 1000 Earnings Intelligence</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; color: #1e293b; line-height: 1.6; }
-    h1 { margin-bottom: 4px; }
-    .card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; margin: 20px 0; background: #f8fafc; }
-    a.btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #4f46e5; color: #fff; text-decoration: none; font-weight: 600; }
-    code { background: #e2e8f0; padding: 1px 6px; border-radius: 4px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
-<body>
-  <h1>Hello from GitHub Pages 👋</h1>
-  <p>This page is a single <code>index.html</code> file stored in a GitHub repository.</p>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
 
-  <div class="card">
-    <strong>Source code</strong><br />
-    <p>Replace the link below with your own repo address.</p>
-    <a class="btn" href="https://github.com/YOUR-USER/YOUR-REPO" target="_blank" rel="noopener">View this repo on GitHub</a>
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2">
+      <!-- Row 1: Brand + Primary Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand + Mobile Sidebar Toggle -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle Sidebar">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shadow-sm shadow-indigo-500/30 shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-none">EarningsScope</h1>
+                <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">AMFI Top 1000</span>
+              </div>
+              <p id="datasetBanner" class="hidden md:block text-[11px] text-emerald-700 dark:text-emerald-400 font-medium mt-0.5 truncate">Sample Dataset loaded • Upload your Top 1,000 CSV/JSON anytime</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+          <!-- Quarter Selector -->
+          <div class="relative">
+            <select id="quarterSelect" class="appearance-none pl-2.5 pr-7 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+              <option value="Q2 FY27">Q2 FY27</option>
+              <option value="Q1 FY27">Q1 FY27</option>
+              <option value="Q4 FY26">Q4 FY26</option>
+            </select>
+            <svg class="w-3.5 h-3.5 text-slate-500 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <!-- Currency Toggle -->
+          <div class="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <button id="currINR" class="px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">₹ Cr</button>
+            <button id="currUSD" class="px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">$ M</button>
+          </div>
+
+          <!-- Load CSV / JSON -->
+          <button id="openImportModalBtn" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Load CSV / JSON</span>
+          </button>
+
+          <!-- Export CSV / Template -->
+          <button id="exportCsvBtn" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-400 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Export CSV / Template</span>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggle" class="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle Dark Mode">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Cap Bucket Pills & Growth Method Toggle -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pt-1.5 border-t border-slate-100 dark:border-slate-800/80">
+        <div class="flex items-center gap-1.5 flex-wrap" id="capBucketPills">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Cap Bucket:</span>
+          <button data-cap="ALL" class="cap-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all bg-indigo-600 text-white shadow-sm">All</button>
+          <button data-cap="Large Cap" class="cap-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Large Cap 1–100</button>
+          <button data-cap="Mid Cap" class="cap-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Mid Cap 101–250</button>
+          <button data-cap="Small Cap" class="cap-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Small Cap 251–1000</button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Growth Method:</span>
+          <div class="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <button id="weightAggBtn" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">Aggregate Sum</button>
+            <button id="weightMcapBtn" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Market-Cap Weighted</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-[1720px] w-full mx-auto flex relative">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[104px] left-0 z-50 lg:z-10 h-screen lg:h-[calc(100vh-104px)] w-72 xl:w-80 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Navigation &amp; Sectors</h2>
+          <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">Snapshot: 30 Sep 2026 · AMFI 4-Tier</p>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="sectorTree" class="flex-1 overflow-y-auto p-3 space-y-1">
+        <!-- Dynamically rendered -->
+      </div>
+
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 flex flex-col gap-2">
+        <button id="mobileImportBtn" class="sm:hidden w-full py-2 px-3 rounded-lg text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800">
+          Load CSV / JSON Dataset
+        </button>
+        <button id="resetDataBtn" class="w-full py-2 px-3 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-slate-200 dark:border-slate-700 transition-colors">
+          Reset Demo Data &amp; Sub-Sectors
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 space-y-5">
+
+      <!-- View Header -->
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <div id="breadcrumb" class="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 flex-wrap"></div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 id="viewTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">All Sectors</h2>
+            <span id="viewBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300"></span>
+          </div>
+          <p id="viewThesis" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-3xl hidden"></p>
+        </div>
+        <div id="subSectorActions" class="hidden items-center gap-2 shrink-0">
+          <button id="editCurrentSubSectorBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition-colors">
+            Edit Sub-Sector
+          </button>
+          <button id="deleteCurrentSubSectorBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors">
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip (4 Cards) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Revenue YoY %</span>
+            <span id="kpiMethodBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300">SUM</span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-2 flex-wrap">
+            <span id="kpiRevGrowth" class="text-2xl font-bold tabular-nums">--</span>
+            <span id="kpiRevTotal" class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">--</span>
+          </div>
+          <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">Total MCap: <span id="kpiMcapTotal" class="font-mono font-semibold text-slate-700 dark:text-slate-300">--</span></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Net Profit YoY %</span>
+            <span class="p-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-2 flex-wrap">
+            <span id="kpiPatGrowth" class="text-2xl font-bold tabular-nums">--</span>
+            <span id="kpiPatTotal" class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">--</span>
+          </div>
+          <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">Consolidated PAT</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Operating Profit YoY %</span>
+            <span class="p-1 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-baseline gap-2 flex-wrap">
+            <span id="kpiOpGrowth" class="text-2xl font-bold tabular-nums">--</span>
+            <span id="kpiOpMargin" class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">OPM --</span>
+          </div>
+          <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">Weighted Operating Margin %</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Profit Breadth</span>
+            <span id="kpiBreadthPct" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">0%</span>
+          </div>
+          <div class="mt-2.5 flex items-center gap-3 text-sm font-bold tabular-nums">
+            <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span id="kpiPosCount">0</span></span>
+            <span class="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400"><span class="w-2 h-2 rounded-full bg-rose-500"></span><span id="kpiNegCount">0</span></span>
+            <span class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400"><span class="w-2 h-2 rounded-full bg-slate-400"></span><span id="kpiNeuCount">0</span></span>
+          </div>
+          <div class="mt-3 h-2 w-full rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800">
+            <div id="breadthBarPos" class="bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            <div id="breadthBarNeu" class="bg-slate-400 transition-all duration-300" style="width: 0%"></div>
+            <div id="breadthBarNeg" class="bg-rose-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="mt-1.5 flex justify-between text-[10px] text-slate-400 uppercase tracking-wider">
+            <span>PAT +YoY</span><span>Flat</span><span>PAT -YoY</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row (2 Side-by-Side Bar Charts) -->
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3 gap-2">
+            <div>
+              <h3 id="growthChartTitle" class="text-sm font-bold text-slate-900 dark:text-white">Revenue vs. Net Profit Growth YoY %</h3>
+              <p id="growthChartSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aggregate sum growth across active universe</p>
+            </div>
+            <span id="chartQuarterBadge" class="text-[11px] font-mono px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">Q2 FY27</span>
+          </div>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="growthChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3 gap-2">
+            <div>
+              <h3 id="marginChartTitle" class="text-sm font-bold text-slate-900 dark:text-white">Operating Profit Margin %</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Operating Profit as % of Revenue</p>
+            </div>
+            <span class="text-[11px] font-mono px-2 py-1 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 shrink-0">OPM %</span>
+          </div>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="marginChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company Earnings Matrix (Paginated 50 Rows / Page) -->
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Company Earnings Matrix</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">50 rows per page · Click any row to open the 4-tier AMFI Company Detail Drawer</p>
+          </div>
+          <div class="relative flex-1 sm:flex-initial">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Search name, symbol, ISIN, industry..." class="w-full sm:w-72 pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 select-none">
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="rank">Rank <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="name">Company / Symbol <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="sector">AMFI Sector <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="capBucket">Cap Bucket <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="mcap">Market Cap <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="revenue">Revenue <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="revYoY">Rev YoY % <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="opProfit">Op. Profit <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="opm">OP Margin % <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="pat">Net Profit <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 text-right cursor-pointer hover:text-indigo-600 whitespace-nowrap" data-sort="patYoY">PAT YoY % <span class="sort-ind"></span></th>
+                <th class="py-3 px-3 whitespace-nowrap">Sub-Sector Tag</th>
+              </tr>
+            </thead>
+            <tbody id="earningsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs"></tbody>
+          </table>
+        </div>
+
+        <div id="tableEmptyState" class="hidden py-12 text-center">
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-300">No companies match your current filters.</p>
+          <p class="text-xs text-slate-400 mt-1">Adjust your search, Cap Bucket, or sector selection.</p>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div id="paginationInfo" class="text-slate-500 dark:text-slate-400 font-medium">Showing 0 of 0 companies</div>
+          <div class="flex items-center gap-1.5">
+            <button id="prevPageBtn" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed hover:border-indigo-400">Previous</button>
+            <span id="pageIndicator" class="px-2 font-mono font-semibold text-slate-700 dark:text-slate-200">Page 1 / 1</span>
+            <button id="nextPageBtn" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed hover:border-indigo-400">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <div class="card">
-    <strong>Live data test</strong>
-    <p id="status">Looking for data.json ...</p>
+  <!-- Custom Sub-Sector Builder Modal -->
+  <div id="subSectorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white">Define Custom Sub-Sector</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Group companies across any AMFI sector. Saved automatically in localStorage.</p>
+        </div>
+        <button id="closeSubSectorModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="subSectorForm" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <input type="hidden" id="editingSubSectorId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="ssName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Sub-Sector Name *</label>
+            <input id="ssName" type="text" required placeholder="e.g., Power T&amp;D Capex" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Color Accent</label>
+            <div id="ssColorPicker" class="flex items-center gap-2 pt-1">
+              <button type="button" data-color="#6366f1" class="color-swatch w-7 h-7 rounded-full bg-indigo-500 ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900"></button>
+              <button type="button" data-color="#10b981" class="color-swatch w-7 h-7 rounded-full bg-emerald-500 opacity-75 hover:opacity-100"></button>
+              <button type="button" data-color="#f59e0b" class="color-swatch w-7 h-7 rounded-full bg-amber-500 opacity-75 hover:opacity-100"></button>
+              <button type="button" data-color="#f43f5e" class="color-swatch w-7 h-7 rounded-full bg-rose-500 opacity-75 hover:opacity-100"></button>
+              <button type="button" data-color="#0ea5e9" class="color-swatch w-7 h-7 rounded-full bg-sky-500 opacity-75 hover:opacity-100"></button>
+              <button type="button" data-color="#8b5cf6" class="color-swatch w-7 h-7 rounded-full bg-violet-500 opacity-75 hover:opacity-100"></button>
+            </div>
+            <input type="hidden" id="ssColor" value="#6366f1" />
+          </div>
+        </div>
+        <div>
+          <label for="ssThesis" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Investment Thesis</label>
+          <textarea id="ssThesis" rows="2" placeholder="Describe the theme, earnings drivers, or inclusion criteria..." class="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-2 gap-2 flex-wrap">
+            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Select Companies (across any AMFI Sector)</label>
+            <div class="flex items-center gap-2">
+              <span id="ssSelectedCount" class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-semibold">0 selected</span>
+              <input id="ssCompanySearch" type="text" placeholder="Filter symbol, name, sector..." class="px-2.5 py-1 text-xs rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div id="ssCompanyCheckboxes" class="max-h-60 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl divide-y divide-slate-100 dark:divide-slate-800 bg-slate-50/50 dark:bg-slate-900/50"></div>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex justify-end gap-2">
+        <button type="button" id="cancelSubSectorBtn" class="px-4 py-2 text-xs font-semibold rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">Cancel</button>
+        <button type="submit" form="subSectorForm" class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">Save Sub-Sector</button>
+      </div>
+    </div>
   </div>
+
+  <!-- Load CSV / JSON Modal -->
+  <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Load Top 1,000 CSV / JSON</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Parsed 100% locally in your browser. Drag &amp; drop or choose a file.</p>
+        </div>
+        <button id="closeImportModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-4">
+        <div id="dropZone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-6 text-center transition-colors hover:border-indigo-400">
+          <input id="fileInput" type="file" accept=".csv,.json" class="hidden" />
+          <label for="fileInput" class="cursor-pointer flex flex-col items-center gap-2">
+            <div class="w-11 h-11 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+            </div>
+            <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">Drop CSV / JSON here or click to browse</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">Columns: rank, symbol, isin, name, macroSector, sector, industry, basicIndustry, mcap, revenue, revYoY, opProfit, opYoY, pat, patYoY</span>
+          </label>
+        </div>
+
+        <div id="importPreviewSection" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Preview (First 5 Rows)</h4>
+            <span id="importRowCountBadge" class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">0 rows detected</span>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
+            <table class="w-full text-left text-[11px]">
+              <thead id="previewHead" class="bg-slate-50 dark:bg-slate-800 font-semibold text-slate-500"></thead>
+              <tbody id="previewBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex items-center justify-between">
+        <button id="modalDownloadTemplateBtn" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Download Template CSV</button>
+        <div class="flex gap-2">
+          <button id="cancelImportBtn" class="px-4 py-2 text-xs font-semibold rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">Cancel</button>
+          <button id="applyImportBtn" disabled class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white shadow-sm">Load Into Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Detail Drawer -->
+  <div id="companyDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm"></div>
+  <aside id="companyDrawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="drawerRank" class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300"></span>
+          <span id="drawerSymbol" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300"></span>
+          <span id="drawerCapBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full"></span>
+        </div>
+        <h3 id="drawerCompanyName" class="text-lg font-bold text-slate-900 dark:text-white mt-1.5"></h3>
+        <p id="drawerIsin" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5"></p>
+      </div>
+      <button id="closeDrawerBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- AMFI 4-Tier Path -->
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">AMFI 4-Tier Classification</div>
+        <div id="drawerAmfiPath" class="text-xs font-medium text-slate-800 dark:text-slate-200 leading-relaxed"></div>
+      </div>
+
+      <!-- Key Metrics Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Revenue</div>
+          <div id="drawerRev" class="text-base font-bold font-mono tabular-nums mt-1"></div>
+          <div id="drawerRevYoY" class="text-xs font-semibold tabular-nums"></div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Net Profit (PAT)</div>
+          <div id="drawerPat" class="text-base font-bold font-mono tabular-nums mt-1"></div>
+          <div id="drawerPatYoY" class="text-xs font-semibold tabular-nums"></div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Operating Profit</div>
+          <div id="drawerOp" class="text-base font-bold font-mono tabular-nums mt-1"></div>
+          <div id="drawerOpYoY" class="text-xs font-semibold tabular-nums"></div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">MCap (30 Sep 26)</div>
+          <div id="drawerMcap" class="text-base font-bold font-mono tabular-nums mt-1"></div>
+          <div id="drawerOpm" class="text-xs text-slate-500 dark:text-slate-400"></div>
+        </div>
+      </div>
+
+      <!-- 3-Quarter Trend Chart -->
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">3-Quarter Earnings Trend</h4>
+          <span class="text-[10px] font-mono text-slate-400">Q4 FY26 – Q2 FY27</span>
+        </div>
+        <div class="h-44 relative">
+          <canvas id="drawerTrendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Quick Sub-Sector Assignment -->
+      <div class="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200/70 dark:border-indigo-800/50">
+        <label for="drawerSubSectorSelect" class="block text-xs font-bold text-indigo-900 dark:text-indigo-200 mb-1">Assign Custom Sub-Sector</label>
+        <p class="text-[11px] text-indigo-700/80 dark:text-indigo-300/80 mb-2">Quickly tag this company into any custom thematic sub-sector.</p>
+        <div class="flex gap-2">
+          <select id="drawerSubSectorSelect" class="flex-1 px-2.5 py-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          <button id="drawerAssignBtn" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">Assign</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    // Same idea your dashboard will use: load a JSON file that sits next to index.html
-    fetch('data.json?v=' + Date.now())
-      .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
-      .then(d => {
-        document.getElementById('status').textContent =
-          'data.json loaded. Last updated: ' + (d.updated || 'unknown');
-      })
-      .catch(() => {
-        document.getElementById('status').textContent =
-          'No data.json found yet. Add one next to index.html and refresh.';
+    /*************************************************************************
+     * EARNINGSSCOPE — AMFI TOP 1000 EARNINGS INTELLIGENCE
+     * Self-contained client-side application. Snapshot: 30 Sep 2026.
+     *************************************************************************/
+    const INR_PER_USD = 84;
+    const STORAGE_KEY = 'earningsscope_amfi_v3';
+    const PAGE_SIZE = 50;
+
+    // 38 Representative Indian Listed Companies (Large, Mid, Small Cap) with 4-tier AMFI classification
+    // Company data now lives in data.json (loaded by loadState below)
+    const SAMPLE_COMPANIES = [];
+
+    const DEFAULT_CUSTOM_SUBSECTORS = [
+      { id:'cs-ems', name:'EMS & PCB', color:'#6366f1', thesis:'Electronics manufacturing services & PLI-backed PCB/component assembly leaders.', companyIds:['dixon','kaynes','amber','syrma'] },
+      { id:'cs-qcom', name:'Quick Commerce', color:'#10b981', thesis:'High-velocity urban commerce and organized value-retail compounders.', companyIds:['zomato','trent'] },
+      { id:'cs-def', name:'Defence & Aerospace', color:'#f59e0b', thesis:'Indigenous defence electronics, radar, explosives, and aircraft platform primes.', companyIds:['hal','bel','datapattns','solarinds'] }
+    ];
+
+    let state = {
+      quarter: 'Q2 FY27',
+      currency: 'INR',
+      capFilter: 'ALL',
+      weightMode: 'AGG',
+      selectedMacro: 'ALL',
+      selectedSector: 'ALL',
+      selectedCustomId: 'ALL',
+      expandedMacros: { 'Financial Services': true, 'Information Technology': true, 'Industrials': true, 'Consumer Discretionary': true },
+      searchQuery: '',
+      sortKey: 'rank',
+      sortDir: 'asc',
+      page: 1,
+      companies: [],
+      customSubSectors: [],
+      isImported: false,
+      activeDrawerCompanyId: null
+    };
+
+    let growthChartInstance = null;
+    let marginChartInstance = null;
+    let drawerChartInstance = null;
+    let modalSelectedIds = new Set();
+    let stagedImportRows = [];
+    let stagedImportHeaders = [];
+
+    function getCapBucket(rank) {
+      if (rank <= 100) return 'Large Cap';
+      if (rank <= 250) return 'Mid Cap';
+      return 'Small Cap';
+    }
+
+    async function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.customSubSectors = Array.isArray(parsed.customSubSectors) ? parsed.customSubSectors : JSON.parse(JSON.stringify(DEFAULT_CUSTOM_SUBSECTORS));
+        } else {
+          state.customSubSectors = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_SUBSECTORS));
+        }
+      } catch {
+        state.customSubSectors = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_SUBSECTORS));
+      }
+      try {
+        const res = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const payload = await res.json();
+        const list = Array.isArray(payload) ? payload : payload.companies;
+        state.companies = list.map(c => ({ ...c, capBucket: getCapBucket(c.rank) }));
+        state.lastUpdated = Array.isArray(payload) ? null : (payload.updated || null);
+      } catch (err) {
+        state.companies = [];
+        state.lastUpdated = null;
+        showToast('Could not load data.json. Serve the page over http(s), not file://', 'error');
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ customSubSectors: state.customSubSectors }));
+      } catch {}
+    }
+
+    function formatMoney(inrCr, compact = true) {
+      if (state.currency === 'USD') {
+        const usdM = (inrCr * 10) / INR_PER_USD;
+        if (compact && Math.abs(usdM) >= 1000) return `$${(usdM / 1000).toFixed(2)}B`;
+        return `$${Math.round(usdM).toLocaleString('en-US')}M`;
+      }
+      if (compact && Math.abs(inrCr) >= 100000) return `₹${(inrCr / 100000).toFixed(2)}L Cr`;
+      return `₹${Math.round(inrCr).toLocaleString('en-IN')} Cr`;
+    }
+
+    function formatPct(val, showSign = true) {
+      if (!isFinite(val)) return '—';
+      return `${showSign && val > 0 ? '+' : ''}${val.toFixed(1)}%`;
+    }
+
+    function pctColor(val) {
+      if (val > 0.05) return 'text-emerald-600 dark:text-emerald-400';
+      if (val < -0.05) return 'text-rose-600 dark:text-rose-400';
+      return 'text-slate-500 dark:text-slate-400';
+    }
+
+    function showToast(msg, type = 'success') {
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-white';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold transition-all duration-300 ${cls}`;
+      el.textContent = msg;
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+    }
+
+    function getQuarterData(company, quarter = state.quarter) {
+      if (company.q && company.q[quarter]) return company.q[quarter];
+      const firstKey = Object.keys(company.q || {})[0];
+      return firstKey ? company.q[firstKey] : { rev: 0, revYoY: 0, op: 0, opYoY: 0, pat: 0, patYoY: 0 };
+    }
+
+    function getCustomSubSectorsForCompany(cid) {
+      return state.customSubSectors.filter(cs => cs.companyIds.includes(cid));
+    }
+
+    function computeAggregates(list) {
+      let rev = 0, prevRev = 0, pat = 0, prevPat = 0, op = 0, prevOp = 0, mcap = 0;
+      let wRevYoY = 0, wPatYoY = 0, wOpYoY = 0;
+      let pos = 0, neg = 0, neu = 0;
+
+      list.forEach(c => {
+        const d = getQuarterData(c);
+        const mc = Math.max(c.mcap || 0, 0);
+        mcap += mc;
+        rev += d.rev; prevRev += d.rev / (1 + (d.revYoY || 0) / 100);
+        pat += d.pat; prevPat += d.pat / (1 + (d.patYoY || 0) / 100);
+        op += d.op;   prevOp += d.op / (1 + (d.opYoY || 0) / 100);
+        wRevYoY += (d.revYoY || 0) * mc;
+        wPatYoY += (d.patYoY || 0) * mc;
+        wOpYoY += (d.opYoY || 0) * mc;
+        if (d.patYoY > 1) pos++;
+        else if (d.patYoY < -1) neg++;
+        else neu++;
       });
+
+      const aggRevYoY = prevRev ? ((rev - prevRev) / prevRev) * 100 : 0;
+      const aggPatYoY = prevPat ? ((pat - prevPat) / prevPat) * 100 : 0;
+      const aggOpYoY = prevOp ? ((op - prevOp) / prevOp) * 100 : 0;
+
+      const revYoY = state.weightMode === 'MCAP' && mcap ? wRevYoY / mcap : aggRevYoY;
+      const patYoY = state.weightMode === 'MCAP' && mcap ? wPatYoY / mcap : aggPatYoY;
+      const opYoY = state.weightMode === 'MCAP' && mcap ? wOpYoY / mcap : aggOpYoY;
+      const opm = rev ? (op / rev) * 100 : 0;
+      const breadthPct = list.length ? (pos / list.length) * 100 : 0;
+
+      return { count: list.length, mcap, rev, pat, op, revYoY, patYoY, opYoY, opm, pos, neg, neu, breadthPct };
+    }
+
+    function getCompaniesInScope() {
+      return state.companies.filter(c => {
+        if (state.capFilter !== 'ALL' && c.capBucket !== state.capFilter) return false;
+        if (state.selectedCustomId !== 'ALL') {
+          const cs = state.customSubSectors.find(x => x.id === state.selectedCustomId);
+          return cs ? cs.companyIds.includes(c.id) : false;
+        }
+        if (state.selectedSector !== 'ALL') return c.sector === state.selectedSector;
+        if (state.selectedMacro !== 'ALL') return c.macro === state.selectedMacro;
+        return true;
+      });
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sectorTree');
+      const capAll = state.companies.filter(c => state.capFilter === 'ALL' || c.capBucket === state.capFilter);
+      const allAgg = computeAggregates(capAll);
+      const isAll = state.selectedMacro === 'ALL' && state.selectedSector === 'ALL' && state.selectedCustomId === 'ALL';
+
+      let html = `
+        <button data-select-all="true" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isAll ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <span>All Sectors (${capAll.length})</span>
+          <span class="font-mono text-[11px] ${isAll ? 'text-indigo-100' : pctColor(allAgg.patYoY)}">${formatPct(allAgg.patYoY)}</span>
+        </button>
+
+        <div class="pt-4 pb-1 px-2 flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Custom Sub-Sectors</span>
+          <button id="sidebarAddSubSectorBtn" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors">+ Define Sub-Sector</button>
+        </div>
+      `;
+
+      state.customSubSectors.forEach(cs => {
+        const cos = capAll.filter(c => cs.companyIds.includes(c.id));
+        const agg = computeAggregates(cos);
+        const active = state.selectedCustomId === cs.id;
+        html += `
+          <button data-select-custom="${cs.id}" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] transition-colors ${active ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-indigo-50/70 dark:hover:bg-slate-800'}">
+            <span class="flex items-center gap-2 truncate pr-1">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${cs.color || '#6366f1'}"></span>
+              <span class="truncate">${cs.name}</span>
+              <span class="text-[10px] ${active ? 'text-indigo-200' : 'text-slate-400'}">(${cos.length})</span>
+            </span>
+            <span class="font-mono text-[10px] shrink-0 ${active ? 'text-indigo-100' : pctColor(agg.patYoY)}">${cos.length ? formatPct(agg.patYoY) : '—'}</span>
+          </button>
+        `;
+      });
+
+      html += `<div class="pt-4 pb-1 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">AMFI Sector Hierarchy</div>`;
+      const macros = [...new Set(state.companies.map(c => c.macro))].sort();
+      macros.forEach(macro => {
+        const mCos = capAll.filter(c => c.macro === macro);
+        const mAgg = computeAggregates(mCos);
+        const sectors = [...new Set(state.companies.filter(c => c.macro === macro).map(c => c.sector))].sort();
+        const isMActive = state.selectedMacro === macro && state.selectedSector === 'ALL' && state.selectedCustomId === 'ALL';
+        const isExp = !!state.expandedMacros[macro];
+
+        html += `
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-0.5 rounded-xl ${isMActive ? 'bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60' : 'hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
+              <button data-toggle-macro="${macro}" class="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                <svg class="w-3.5 h-3.5 transition-transform ${isExp ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </button>
+              <button data-select-macro="${macro}" class="flex-1 flex items-center justify-between py-1.5 pr-2 text-left text-xs font-semibold ${isMActive ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-200'}">
+                <span class="truncate pr-1">${macro}</span>
+                <span class="font-mono text-[10px] shrink-0 ${pctColor(mAgg.patYoY)}">${mCos.length ? formatPct(mAgg.patYoY) : '—'}</span>
+              </button>
+            </div>
+        `;
+        if (isExp) {
+          html += `<div class="ml-4 pl-2 border-l border-slate-200 dark:border-slate-700/80 space-y-0.5 py-0.5">`;
+          sectors.forEach(sec => {
+            const sCos = capAll.filter(c => c.sector === sec);
+            const sAgg = computeAggregates(sCos);
+            const isSActive = state.selectedSector === sec && state.selectedCustomId === 'ALL';
+            html += `
+              <button data-select-sector="${sec}" data-parent-macro="${macro}" class="w-full flex items-center justify-between px-2 py-1 rounded-lg text-[11px] transition-colors ${isSActive ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                <span class="truncate pr-1">${sec} <span class="text-[10px] ${isSActive ? 'text-indigo-200' : 'text-slate-400'}">(${sCos.length})</span></span>
+                <span class="font-mono text-[10px] shrink-0 ${isSActive ? 'text-indigo-100' : pctColor(sAgg.patYoY)}">${sCos.length ? formatPct(sAgg.patYoY) : '—'}</span>
+              </button>
+            `;
+          });
+          html += `</div>`;
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+
+      container.querySelector('[data-select-all]')?.addEventListener('click', () => {
+        state.selectedMacro = 'ALL'; state.selectedSector = 'ALL'; state.selectedCustomId = 'ALL'; state.page = 1;
+        closeMobileSidebar(); renderAll();
+      });
+      container.querySelector('#sidebarAddSubSectorBtn')?.addEventListener('click', () => openSubSectorModal(null));
+      container.querySelectorAll('[data-select-custom]').forEach(b => b.addEventListener('click', () => {
+        state.selectedCustomId = b.dataset.selectCustom; state.selectedMacro = 'ALL'; state.selectedSector = 'ALL'; state.page = 1;
+        closeMobileSidebar(); renderAll();
+      }));
+      container.querySelectorAll('[data-toggle-macro]').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation(); state.expandedMacros[b.dataset.toggleMacro] = !state.expandedMacros[b.dataset.toggleMacro]; renderSidebar();
+      }));
+      container.querySelectorAll('[data-select-macro]').forEach(b => b.addEventListener('click', () => {
+        state.selectedMacro = b.dataset.selectMacro; state.selectedSector = 'ALL'; state.selectedCustomId = 'ALL'; state.expandedMacros[state.selectedMacro] = true; state.page = 1;
+        closeMobileSidebar(); renderAll();
+      }));
+      container.querySelectorAll('[data-select-sector]').forEach(b => b.addEventListener('click', () => {
+        state.selectedMacro = b.dataset.parentMacro; state.selectedSector = b.dataset.selectSector; state.selectedCustomId = 'ALL'; state.page = 1;
+        closeMobileSidebar(); renderAll();
+      }));
+    }
+
+    function renderHeaderInfo(scope) {
+      const bc = document.getElementById('breadcrumb');
+      const title = document.getElementById('viewTitle');
+      const badge = document.getElementById('viewBadge');
+      const thesis = document.getElementById('viewThesis');
+      const actions = document.getElementById('subSectorActions');
+      document.getElementById('chartQuarterBadge').textContent = state.quarter;
+      document.getElementById('kpiMethodBadge').textContent = state.weightMode === 'MCAP' ? 'MCAP WT' : 'SUM';
+      badge.textContent = `${scope.length} ${scope.length === 1 ? 'Company' : 'Companies'}`;
+      document.getElementById('datasetBanner').textContent = state.isImported
+        ? `Custom Dataset loaded (${state.companies.length} companies) • imported manually`
+        : state.lastUpdated
+          ? `data.json loaded • ${state.companies.length} companies • Last updated ${new Date(state.lastUpdated).toLocaleString()}`
+          : 'No data.json loaded • Upload your Top 1,000 CSV/JSON anytime';
+
+      if (state.selectedCustomId !== 'ALL') {
+        const cs = state.customSubSectors.find(x => x.id === state.selectedCustomId);
+        if (cs) {
+          bc.innerHTML = `<span>Custom Sub-Sectors</span><span>/</span><span class="font-semibold" style="color:${cs.color}">${cs.name}</span>`;
+          title.textContent = cs.name;
+          thesis.textContent = cs.thesis || 'Custom cross-sector grouping.';
+          thesis.classList.remove('hidden');
+          actions.classList.remove('hidden'); actions.classList.add('flex');
+          return;
+        }
+      }
+      actions.classList.add('hidden'); actions.classList.remove('flex');
+      thesis.classList.add('hidden');
+
+      if (state.selectedSector !== 'ALL') {
+        bc.innerHTML = `<span>AMFI</span><span>/</span><span>${state.selectedMacro}</span><span>/</span><span class="text-indigo-600 dark:text-indigo-400 font-semibold">${state.selectedSector}</span>`;
+        title.textContent = state.selectedSector;
+      } else if (state.selectedMacro !== 'ALL') {
+        bc.innerHTML = `<span>AMFI</span><span>/</span><span class="text-indigo-600 dark:text-indigo-400 font-semibold">${state.selectedMacro}</span>`;
+        title.textContent = state.selectedMacro;
+      } else {
+        bc.innerHTML = `<span class="text-indigo-600 dark:text-indigo-400 font-semibold">AMFI Top 1000 Universe</span>`;
+        title.textContent = 'All Sectors';
+      }
+    }
+
+    function renderKPIs(scope) {
+      const agg = computeAggregates(scope);
+      const revEl = document.getElementById('kpiRevGrowth');
+      revEl.textContent = agg.count ? formatPct(agg.revYoY) : '—';
+      revEl.className = `text-2xl font-bold tabular-nums ${agg.count ? pctColor(agg.revYoY) : 'text-slate-400'}`;
+      document.getElementById('kpiRevTotal').textContent = agg.count ? formatMoney(agg.rev) : '—';
+      document.getElementById('kpiMcapTotal').textContent = agg.count ? formatMoney(agg.mcap) : '—';
+
+      const patEl = document.getElementById('kpiPatGrowth');
+      patEl.textContent = agg.count ? formatPct(agg.patYoY) : '—';
+      patEl.className = `text-2xl font-bold tabular-nums ${agg.count ? pctColor(agg.patYoY) : 'text-slate-400'}`;
+      document.getElementById('kpiPatTotal').textContent = agg.count ? formatMoney(agg.pat) : '—';
+
+      const opEl = document.getElementById('kpiOpGrowth');
+      opEl.textContent = agg.count ? formatPct(agg.opYoY) : '—';
+      opEl.className = `text-2xl font-bold tabular-nums ${agg.count ? pctColor(agg.opYoY) : 'text-slate-400'}`;
+      document.getElementById('kpiOpMargin').textContent = agg.count ? `OPM ${agg.opm.toFixed(1)}%` : 'OPM —';
+
+      document.getElementById('kpiBreadthPct').textContent = `${agg.breadthPct.toFixed(0)}% Positive`;
+      document.getElementById('kpiPosCount').textContent = agg.pos;
+      document.getElementById('kpiNegCount').textContent = agg.neg;
+      document.getElementById('kpiNeuCount').textContent = agg.neu;
+      const tot = Math.max(agg.count, 1);
+      document.getElementById('breadthBarPos').style.width = `${(agg.pos / tot) * 100}%`;
+      document.getElementById('breadthBarNeu').style.width = `${(agg.neu / tot) * 100}%`;
+      document.getElementById('breadthBarNeg').style.width = `${(agg.neg / tot) * 100}%`;
+    }
+
+    function renderCharts(scope) {
+      const isDark = document.documentElement.classList.contains('dark');
+      const tc = isDark ? '#94a3b8' : '#475569';
+      const gc = isDark ? 'rgba(51,65,85,0.5)' : 'rgba(226,232,240,0.8)';
+      document.getElementById('growthChartSubtitle').textContent = state.weightMode === 'MCAP' ? 'Market-Cap weighted growth' : 'Aggregate sum growth';
+
+      let labels = [], revData = [], patData = [], opmData = [];
+      if (state.selectedCustomId !== 'ALL' || state.selectedSector !== 'ALL') {
+        document.getElementById('growthChartTitle').textContent = 'Revenue vs. Net Profit Growth YoY % (by Company)';
+        [...scope].sort((a, b) => b.mcap - a.mcap).slice(0, 15).forEach(c => {
+          const d = getQuarterData(c);
+          labels.push(c.symbol);
+          revData.push(Number((d.revYoY || 0).toFixed(1)));
+          patData.push(Number((d.patYoY || 0).toFixed(1)));
+          opmData.push(Number((d.rev ? (d.op / d.rev) * 100 : 0).toFixed(1)));
+        });
+      } else {
+        document.getElementById('growthChartTitle').textContent = 'Revenue vs. Net Profit Growth YoY % (by Sector)';
+        [...new Set(scope.map(c => c.sector))].forEach(sec => {
+          const agg = computeAggregates(scope.filter(c => c.sector === sec));
+          labels.push(sec);
+          revData.push(Number(agg.revYoY.toFixed(1)));
+          patData.push(Number(agg.patYoY.toFixed(1)));
+          opmData.push(Number(agg.opm.toFixed(1)));
+        });
+      }
+
+      if (growthChartInstance) growthChartInstance.destroy();
+      growthChartInstance = new Chart(document.getElementById('growthChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Revenue YoY %', data: revData, backgroundColor: '#6366f1', borderRadius: 5, barPercentage: 0.72 },
+            { label: 'Net Profit YoY %', data: patData, backgroundColor: '#10b981', borderRadius: 5, barPercentage: 0.72 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', align: 'end', labels: { color: tc, boxWidth: 10, font: { size: 11, weight: '600' } } } },
+          scales: {
+            x: { ticks: { color: tc, font: { size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: tc, font: { size: 10 }, callback: v => `${v}%` }, grid: { color: gc } }
+          }
+        }
+      });
+
+      if (marginChartInstance) marginChartInstance.destroy();
+      marginChartInstance = new Chart(document.getElementById('marginChart').getContext('2d'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'OPM %', data: opmData, backgroundColor: isDark ? '#818cf8' : '#4f46e5', borderRadius: 5, barPercentage: 0.65 }] },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tc, font: { size: 10 }, callback: v => `${v}%` }, grid: { color: gc } },
+            y: { ticks: { color: tc, font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderTable(scope) {
+      const tbody = document.getElementById('earningsTableBody');
+      const empty = document.getElementById('tableEmptyState');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      let rows = scope.map(c => {
+        const d = getQuarterData(c);
+        const csList = getCustomSubSectorsForCompany(c.id);
+        return {
+          id: c.id, rank: c.rank, symbol: c.symbol, isin: c.isin || '', name: c.name,
+          sector: c.sector, industry: c.industry || '', capBucket: c.capBucket, mcap: c.mcap,
+          revenue: d.rev, revYoY: d.revYoY, opProfit: d.op, opm: d.rev ? (d.op / d.rev) * 100 : 0,
+          pat: d.pat, patYoY: d.patYoY, csList
+        };
+      });
+
+      if (q) {
+        rows = rows.filter(r =>
+          r.name.toLowerCase().includes(q) ||
+          r.symbol.toLowerCase().includes(q) ||
+          r.isin.toLowerCase().includes(q) ||
+          r.industry.toLowerCase().includes(q) ||
+          r.sector.toLowerCase().includes(q)
+        );
+      }
+
+      rows.sort((a, b) => {
+        const va = a[state.sortKey], vb = b[state.sortKey];
+        const cmp = typeof va === 'string' ? va.localeCompare(vb) : va - vb;
+        return state.sortDir === 'asc' ? cmp : -cmp;
+      });
+
+      document.querySelectorAll('th[data-sort] .sort-ind').forEach(el => { el.textContent = ''; });
+      const activeInd = document.querySelector(`th[data-sort="${state.sortKey}"] .sort-ind`);
+      if (activeInd) activeInd.textContent = state.sortDir === 'asc' ? ' ↑' : ' ↓';
+
+      const total = rows.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * PAGE_SIZE;
+      const pageRows = rows.slice(start, start + PAGE_SIZE);
+
+      document.getElementById('paginationInfo').textContent = total ? `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, total)} of ${total} companies` : 'Showing 0 of 0 companies';
+      document.getElementById('pageIndicator').textContent = `Page ${state.page} / ${totalPages}`;
+      document.getElementById('prevPageBtn').disabled = state.page <= 1;
+      document.getElementById('nextPageBtn').disabled = state.page >= totalPages;
+
+      if (!pageRows.length) { tbody.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+
+      tbody.innerHTML = pageRows.map(r => {
+        const capCls = r.capBucket === 'Large Cap'
+          ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+          : r.capBucket === 'Mid Cap'
+            ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
+            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+        const badges = r.csList.length
+          ? r.csList.map(x => `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium mr-1 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"><span class="w-1.5 h-1.5 rounded-full" style="background:${x.color}"></span>${x.name}</span>`).join('')
+          : `<span class="text-slate-300 dark:text-slate-600">—</span>`;
+        return `
+          <tr data-cid="${r.id}" class="cursor-pointer hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors">
+            <td class="py-2.5 px-3 text-right font-mono text-slate-500">#${r.rank}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><div class="font-semibold text-slate-900 dark:text-white">${r.name}</div><div class="text-[10px] font-mono text-slate-500">${r.symbol}</div></td>
+            <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">${r.sector}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${capCls}">${r.capBucket}</span></td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">${formatMoney(r.mcap)}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">${formatMoney(r.revenue, false)}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-semibold tabular-nums whitespace-nowrap ${pctColor(r.revYoY)}">${formatPct(r.revYoY)}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">${formatMoney(r.opProfit, false)}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">${r.opm.toFixed(1)}%</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">${formatMoney(r.pat, false)}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-semibold tabular-nums whitespace-nowrap ${pctColor(r.patYoY)}">${formatPct(r.patYoY)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${badges}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr[data-cid]').forEach(tr => tr.addEventListener('click', () => openDrawer(tr.dataset.cid)));
+    }
+
+    function renderAll() {
+      const scope = getCompaniesInScope();
+      renderSidebar();
+      renderHeaderInfo(scope);
+      renderKPIs(scope);
+      renderCharts(scope);
+      renderTable(scope);
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    // Custom Sub-Sector Builder
+    function populateSSCheckboxes(filter = '') {
+      const ft = filter.trim().toLowerCase();
+      const box = document.getElementById('ssCompanyCheckboxes');
+      const list = state.companies.filter(c => !ft || c.name.toLowerCase().includes(ft) || c.symbol.toLowerCase().includes(ft) || c.sector.toLowerCase().includes(ft)).slice(0, 250);
+      box.innerHTML = list.map(c => `
+        <label class="flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-indigo-50/40 dark:hover:bg-slate-800/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <input type="checkbox" value="${c.id}" ${modalSelectedIds.has(c.id) ? 'checked' : ''} class="w-4 h-4 rounded text-indigo-600" />
+            <div class="min-w-0">
+              <div class="text-xs font-semibold truncate">${c.name} <span class="font-mono text-[10px] text-slate-400">${c.symbol}</span></div>
+              <div class="text-[10px] text-slate-500 truncate">#${c.rank} · ${c.sector} · ${c.capBucket}</div>
+            </div>
+          </div>
+        </label>
+      `).join('');
+      document.getElementById('ssSelectedCount').textContent = `${modalSelectedIds.size} selected`;
+      box.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', () => {
+        if (cb.checked) modalSelectedIds.add(cb.value); else modalSelectedIds.delete(cb.value);
+        document.getElementById('ssSelectedCount').textContent = `${modalSelectedIds.size} selected`;
+      }));
+    }
+
+    function setActiveColorSwatch(hex) {
+      document.getElementById('ssColor').value = hex;
+      document.querySelectorAll('.color-swatch').forEach(btn => {
+        if (btn.dataset.color === hex) btn.classList.add('ring-2', 'ring-offset-2', 'opacity-100');
+        else btn.classList.remove('ring-2', 'ring-offset-2', 'opacity-100');
+      });
+    }
+
+    function openSubSectorModal(editId = null) {
+      document.getElementById('ssCompanySearch').value = '';
+      modalSelectedIds = new Set();
+      if (editId) {
+        const cs = state.customSubSectors.find(x => x.id === editId);
+        if (!cs) return;
+        document.getElementById('modalTitle').textContent = 'Edit Custom Sub-Sector';
+        document.getElementById('editingSubSectorId').value = cs.id;
+        document.getElementById('ssName').value = cs.name;
+        document.getElementById('ssThesis').value = cs.thesis || '';
+        setActiveColorSwatch(cs.color || '#6366f1');
+        cs.companyIds.forEach(id => modalSelectedIds.add(id));
+      } else {
+        document.getElementById('modalTitle').textContent = 'Define Custom Sub-Sector';
+        document.getElementById('editingSubSectorId').value = '';
+        document.getElementById('ssName').value = '';
+        document.getElementById('ssThesis').value = '';
+        setActiveColorSwatch('#6366f1');
+      }
+      populateSSCheckboxes();
+      document.getElementById('subSectorModal').classList.remove('hidden');
+      document.getElementById('subSectorModal').classList.add('flex');
+    }
+
+    function closeSubSectorModal() {
+      document.getElementById('subSectorModal').classList.add('hidden');
+      document.getElementById('subSectorModal').classList.remove('flex');
+    }
+
+    // Company Detail Drawer
+    function openDrawer(cid) {
+      const c = state.companies.find(x => x.id === cid);
+      if (!c) return;
+      state.activeDrawerCompanyId = cid;
+      const d = getQuarterData(c);
+      document.getElementById('drawerRank').textContent = `#${c.rank}`;
+      document.getElementById('drawerSymbol').textContent = c.symbol;
+      document.getElementById('drawerCompanyName').textContent = c.name;
+      document.getElementById('drawerIsin').textContent = c.isin ? `ISIN: ${c.isin}` : '';
+      const capB = document.getElementById('drawerCapBadge');
+      capB.textContent = c.capBucket;
+      capB.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full ${c.capBucket==='Large Cap'?'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300':c.capBucket==='Mid Cap'?'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300':'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`;
+
+      document.getElementById('drawerAmfiPath').textContent = `${c.macro}  >  ${c.sector}  >  ${c.industry || c.sector}  >  ${c.basicIndustry || c.industry || c.sector}`;
+      document.getElementById('drawerRev').textContent = formatMoney(d.rev, false);
+      document.getElementById('drawerRevYoY').textContent = `${formatPct(d.revYoY)} YoY`;
+      document.getElementById('drawerRevYoY').className = `text-xs font-semibold tabular-nums ${pctColor(d.revYoY)}`;
+      document.getElementById('drawerPat').textContent = formatMoney(d.pat, false);
+      document.getElementById('drawerPatYoY').textContent = `${formatPct(d.patYoY)} YoY`;
+      document.getElementById('drawerPatYoY').className = `text-xs font-semibold tabular-nums ${pctColor(d.patYoY)}`;
+      document.getElementById('drawerOp').textContent = formatMoney(d.op, false);
+      document.getElementById('drawerOpYoY').textContent = `${formatPct(d.opYoY)} YoY`;
+      document.getElementById('drawerOpYoY').className = `text-xs font-semibold tabular-nums ${pctColor(d.opYoY)}`;
+      document.getElementById('drawerMcap').textContent = formatMoney(c.mcap);
+      document.getElementById('drawerOpm').textContent = `OPM ${(d.rev ? (d.op / d.rev) * 100 : 0).toFixed(1)}%`;
+
+      const sel = document.getElementById('drawerSubSectorSelect');
+      sel.innerHTML = `<option value="">-- Select Custom Sub-Sector --</option>` + state.customSubSectors.map(cs => `<option value="${cs.id}">${cs.name}</option>`).join('');
+
+      const qs = ['Q4 FY26', 'Q1 FY27', 'Q2 FY27'].filter(q => c.q && c.q[q]);
+      const revS = qs.map(q => state.currency === 'USD' ? Math.round((c.q[q].rev * 10) / INR_PER_USD) : c.q[q].rev);
+      const patS = qs.map(q => state.currency === 'USD' ? Math.round((c.q[q].pat * 10) / INR_PER_USD) : c.q[q].pat);
+      const isDark = document.documentElement.classList.contains('dark');
+      const tc = isDark ? '#94a3b8' : '#475569';
+      if (drawerChartInstance) drawerChartInstance.destroy();
+      drawerChartInstance = new Chart(document.getElementById('drawerTrendChart').getContext('2d'), {
+        type: 'bar',
+        data: { labels: qs, datasets: [{ label: 'Revenue', data: revS, backgroundColor: '#6366f1', borderRadius: 5 }, { label: 'Net Profit', data: patS, backgroundColor: '#10b981', borderRadius: 5 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { color: tc, boxWidth: 10, font: { size: 10 } } } }, scales: { x: { ticks: { color: tc, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: tc, font: { size: 10 } } } } }
+      });
+
+      document.getElementById('companyDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('companyDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      document.getElementById('companyDrawerBackdrop').classList.add('hidden');
+      document.getElementById('companyDrawer').classList.add('translate-x-full');
+      state.activeDrawerCompanyId = null;
+    }
+
+    // CSV Export & Import
+    function downloadCSV(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const scope = getCompaniesInScope();
+      const headers = ['rank','symbol','isin','name','macroSector','sector','industry','basicIndustry','capBucket','mcap','revenue','revYoY','opProfit','opYoY','pat','patYoY'];
+      const rows = [headers, ...scope.map(c => {
+        const d = getQuarterData(c);
+        return [c.rank, c.symbol, c.isin || '', c.name, c.macro, c.sector, c.industry || '', c.basicIndustry || '', c.capBucket, c.mcap, d.rev, d.revYoY, d.op, d.opYoY, d.pat, d.patYoY];
+      })];
+      downloadCSV(`earningsscope_amfi_${state.quarter.replace(/\s+/g,'_')}.csv`, rows);
+      showToast(`Exported ${scope.length} rows to CSV`);
+    }
+
+    function parseCSV(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (!lines.length) return { headers: [], rows: [] };
+      const splitLine = line => {
+        const res = []; let cur = ''; let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i+1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') inQ = !inQ;
+          else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
+          else cur += ch;
+        }
+        res.push(cur.trim()); return res;
+      };
+      const headers = splitLine(lines[0]);
+      const rows = lines.slice(1).map(l => {
+        const vals = splitLine(l); const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] ?? ''; });
+        return obj;
+      });
+      return { headers, rows };
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const data = JSON.parse(ev.target.result);
+            stagedImportRows = Array.isArray(data) ? data : [];
+            stagedImportHeaders = stagedImportRows.length ? Object.keys(stagedImportRows[0]) : [];
+          } else {
+            const parsed = parseCSV(ev.target.result);
+            stagedImportHeaders = parsed.headers;
+            stagedImportRows = parsed.rows;
+          }
+          if (!stagedImportRows.length) throw new Error('Empty');
+          document.getElementById('importRowCountBadge').textContent = `${stagedImportRows.length} rows detected`;
+          const ph = stagedImportHeaders.slice(0, 7);
+          document.getElementById('previewHead').innerHTML = `<tr>${ph.map(h => `<th class="px-2 py-1.5 whitespace-nowrap">${h}</th>`).join('')}</tr>`;
+          document.getElementById('previewBody').innerHTML = stagedImportRows.slice(0, 5).map(r => `<tr>${ph.map(h => `<td class="px-2 py-1.5 font-mono truncate max-w-[140px]">${r[h]??''}</td>`).join('')}</tr>`).join('');
+          document.getElementById('importPreviewSection').classList.remove('hidden');
+          document.getElementById('applyImportBtn').disabled = false;
+        } catch {
+          showToast('Invalid CSV/JSON file format.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function initEvents() {
+      document.getElementById('quarterSelect').addEventListener('change', e => { state.quarter = e.target.value; renderAll(); });
+      document.getElementById('currINR').addEventListener('click', () => {
+        state.currency = 'INR';
+        document.getElementById('currINR').className = 'px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm';
+        document.getElementById('currUSD').className = 'px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all text-slate-600 dark:text-slate-400';
+        renderAll();
+      });
+      document.getElementById('currUSD').addEventListener('click', () => {
+        state.currency = 'USD';
+        document.getElementById('currUSD').className = 'px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm';
+        document.getElementById('currINR').className = 'px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-all text-slate-600 dark:text-slate-400';
+        renderAll();
+      });
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        renderCharts(getCompaniesInScope());
+      });
+
+      document.querySelectorAll('.cap-pill').forEach(btn => btn.addEventListener('click', () => {
+        state.capFilter = btn.dataset.cap; state.page = 1;
+        document.querySelectorAll('.cap-pill').forEach(p => {
+          p.className = p === btn
+            ? 'cap-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all bg-indigo-600 text-white shadow-sm'
+            : 'cap-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        });
+        renderAll();
+      }));
+
+      document.getElementById('weightAggBtn').addEventListener('click', () => {
+        state.weightMode = 'AGG';
+        document.getElementById('weightAggBtn').className = 'px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm';
+        document.getElementById('weightMcapBtn').className = 'px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all text-slate-600 dark:text-slate-400';
+        renderAll();
+      });
+      document.getElementById('weightMcapBtn').addEventListener('click', () => {
+        state.weightMode = 'MCAP';
+        document.getElementById('weightMcapBtn').className = 'px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm';
+        document.getElementById('weightAggBtn').className = 'px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all text-slate-600 dark:text-slate-400';
+        renderAll();
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+      });
+      document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+      document.getElementById('searchInput').addEventListener('input', e => { state.searchQuery = e.target.value; state.page = 1; renderTable(getCompaniesInScope()); });
+      document.getElementById('prevPageBtn').addEventListener('click', () => { if (state.page > 1) { state.page--; renderTable(getCompaniesInScope()); } });
+      document.getElementById('nextPageBtn').addEventListener('click', () => { state.page++; renderTable(getCompaniesInScope()); });
+
+      document.querySelectorAll('th[data-sort]').forEach(th => th.addEventListener('click', () => {
+        const k = th.dataset.sort;
+        if (state.sortKey === k) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        else { state.sortKey = k; state.sortDir = ['name','sector','capBucket','rank'].includes(k) ? 'asc' : 'desc'; }
+        state.page = 1; renderTable(getCompaniesInScope());
+      }));
+
+      // Color swatches
+      document.querySelectorAll('.color-swatch').forEach(btn => btn.addEventListener('click', () => setActiveColorSwatch(btn.dataset.color)));
+
+      // Sub-Sector Builder Modal
+      document.getElementById('editCurrentSubSectorBtn').addEventListener('click', () => openSubSectorModal(state.selectedCustomId));
+      document.getElementById('closeSubSectorModal').addEventListener('click', closeSubSectorModal);
+      document.getElementById('cancelSubSectorBtn').addEventListener('click', closeSubSectorModal);
+      document.getElementById('ssCompanySearch').addEventListener('input', e => populateSSCheckboxes(e.target.value));
+      document.getElementById('subSectorForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('editingSubSectorId').value;
+        const name = document.getElementById('ssName').value.trim();
+        const color = document.getElementById('ssColor').value;
+        const thesis = document.getElementById('ssThesis').value.trim();
+        if (!name) return;
+        const companyIds = [...modalSelectedIds];
+        let targetId = editId;
+        if (editId) {
+          const cs = state.customSubSectors.find(x => x.id === editId);
+          if (cs) { cs.name = name; cs.color = color; cs.thesis = thesis; cs.companyIds = companyIds; }
+        } else {
+          targetId = 'cs-' + Date.now();
+          state.customSubSectors.push({ id: targetId, name, color, thesis, companyIds });
+        }
+        state.selectedCustomId = targetId; state.selectedMacro = 'ALL'; state.selectedSector = 'ALL'; state.page = 1;
+        saveState(); closeSubSectorModal(); renderAll();
+        showToast(editId ? `Updated "${name}"` : `Created "${name}" (${companyIds.length} companies)`);
+      });
+
+      document.getElementById('deleteCurrentSubSectorBtn').addEventListener('click', () => {
+        const cs = state.customSubSectors.find(x => x.id === state.selectedCustomId);
+        if (!cs) return;
+        state.customSubSectors = state.customSubSectors.filter(x => x.id !== cs.id);
+        state.selectedCustomId = 'ALL'; saveState(); renderAll();
+        showToast(`Deleted "${cs.name}"`, 'info');
+      });
+
+      // Import / Export
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+      document.getElementById('modalDownloadTemplateBtn').addEventListener('click', exportCSV);
+      document.getElementById('openImportModalBtn').addEventListener('click', () => {
+        stagedImportRows = []; document.getElementById('importPreviewSection').classList.add('hidden');
+        document.getElementById('applyImportBtn').disabled = true;
+        document.getElementById('importModal').classList.remove('hidden');
+        document.getElementById('importModal').classList.add('flex');
+      });
+      document.getElementById('mobileImportBtn').addEventListener('click', () => {
+        closeMobileSidebar();
+        document.getElementById('importModal').classList.remove('hidden');
+        document.getElementById('importModal').classList.add('flex');
+      });
+      document.getElementById('closeImportModal').addEventListener('click', () => {
+        document.getElementById('importModal').classList.add('hidden');
+        document.getElementById('importModal').classList.remove('flex');
+      });
+      document.getElementById('cancelImportBtn').addEventListener('click', () => {
+        document.getElementById('importModal').classList.add('hidden');
+        document.getElementById('importModal').classList.remove('flex');
+      });
+
+      const dropZone = document.getElementById('dropZone');
+      dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-indigo-500', 'bg-indigo-50/40'); });
+      dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40'); });
+      dropZone.addEventListener('drop', e => {
+        e.preventDefault(); dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40');
+        handleImportFile(e.dataTransfer.files[0]);
+      });
+      document.getElementById('fileInput').addEventListener('change', e => handleImportFile(e.target.files[0]));
+
+      document.getElementById('applyImportBtn').addEventListener('click', () => {
+        const num = v => parseFloat(String(v || '0').replace(/[^0-9.-]/g, '')) || 0;
+        const pick = (r, keys) => { for (const k of keys) { if (r[k] !== undefined && r[k] !== '') return r[k]; } return ''; };
+        state.companies = stagedImportRows.map((r, i) => {
+          const rank = num(pick(r, ['rank', 'Rank'])) || (i + 1);
+          const symbol = String(pick(r, ['symbol', 'ticker', 'Symbol', 'Ticker']) || `SYM${i+1}`).toUpperCase();
+          const rev = num(pick(r, ['revenue', 'Revenue']));
+          const revYoY = num(pick(r, ['revYoY', 'Rev YoY', 'rev_yoy']));
+          const op = num(pick(r, ['opProfit', 'operatingProfit', 'EBITDA', 'op']));
+          const opYoY = num(pick(r, ['opYoY', 'ebitdaYoY', 'op_yoy']));
+          const pat = num(pick(r, ['pat', 'netProfit', 'PAT']));
+          const patYoY = num(pick(r, ['patYoY', 'PAT YoY', 'pat_yoy']));
+          return {
+            id: symbol.toLowerCase() + '_' + i,
+            rank, symbol,
+            isin: String(pick(r, ['isin', 'ISIN']) || ''),
+            name: String(pick(r, ['name', 'companyName', 'Company']) || symbol),
+            macro: String(pick(r, ['macroSector', 'macro', 'Macro']) || 'Diversified'),
+            sector: String(pick(r, ['sector', 'Sector']) || 'General'),
+            industry: String(pick(r, ['industry', 'Industry']) || ''),
+            basicIndustry: String(pick(r, ['basicIndustry', 'Basic Industry']) || ''),
+            capBucket: String(pick(r, ['capBucket']) || getCapBucket(rank)),
+            mcap: num(pick(r, ['mcap', 'marketCap', 'Market Cap'])),
+            q: { [state.quarter]: { rev, revYoY, op, opYoY, pat, patYoY } }
+          };
+        });
+        state.isImported = true; state.selectedMacro = 'ALL'; state.selectedSector = 'ALL'; state.selectedCustomId = 'ALL'; state.page = 1;
+        document.getElementById('importModal').classList.add('hidden');
+        document.getElementById('importModal').classList.remove('flex');
+        renderAll();
+        showToast(`Loaded ${state.companies.length} companies into EarningsScope`);
+      });
+
+      // Drawer
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('companyDrawerBackdrop').addEventListener('click', closeDrawer);
+      document.getElementById('drawerAssignBtn').addEventListener('click', () => {
+        const csId = document.getElementById('drawerSubSectorSelect').value;
+        if (!csId || !state.activeDrawerCompanyId) return;
+        const cs = state.customSubSectors.find(x => x.id === csId);
+        if (cs && !cs.companyIds.includes(state.activeDrawerCompanyId)) {
+          cs.companyIds.push(state.activeDrawerCompanyId);
+          saveState(); renderAll();
+          showToast(`Assigned to "${cs.name}"`);
+        }
+      });
+
+      document.getElementById('resetDataBtn').addEventListener('click', async () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state.isImported = false; state.selectedMacro = 'ALL'; state.selectedSector = 'ALL'; state.selectedCustomId = 'ALL'; state.page = 1;
+        await loadState(); renderAll();
+        showToast('Reloaded data.json and reset sub-sectors', 'info');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadState();
+      initEvents();
+      renderAll();
+    });
   </script>
 </body>
 </html>

@@ -1,1 +1,1412 @@
-{"updated": "2026-12-20T00:00:00+00:00", "companies": []}
+{
+ "updated": "2026-12-20T00:00:00+00:00",
+ "note": "Mock data extracted from the original dashboard. update_data.py overwrites this with NSE data.",
+ "companies": [
+  {
+   "id": "reliance",
+   "rank": 1,
+   "symbol": "RELIANCE",
+   "isin": "INE002A01018",
+   "name": "Reliance Industries",
+   "macro": "Energy",
+   "sector": "Petroleum Products",
+   "industry": "Petroleum Products",
+   "basicIndustry": "Refineries & Marketing",
+   "mcap": 1985400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 248200,
+     "revYoY": 6.8,
+     "op": 44680,
+     "opYoY": 8.2,
+     "pat": 19850,
+     "patYoY": 9.4
+    },
+    "Q1 FY27": {
+     "rev": 242100,
+     "revYoY": 5.9,
+     "op": 43120,
+     "opYoY": 6.9,
+     "pat": 18920,
+     "patYoY": 7.6
+    },
+    "Q4 FY26": {
+     "rev": 239800,
+     "revYoY": 5.1,
+     "op": 42410,
+     "opYoY": 6.2,
+     "pat": 18640,
+     "patYoY": 6.8
+    }
+   }
+  },
+  {
+   "id": "tcs",
+   "rank": 2,
+   "symbol": "TCS",
+   "isin": "INE467B01029",
+   "name": "Tata Consultancy Services",
+   "macro": "Information Technology",
+   "sector": "IT - Software",
+   "industry": "IT - Software",
+   "basicIndustry": "Computers - Software & Consulting",
+   "mcap": 1542800,
+   "q": {
+    "Q2 FY27": {
+     "rev": 67840,
+     "revYoY": 7.2,
+     "op": 16620,
+     "opYoY": 7.9,
+     "pat": 12950,
+     "patYoY": 8.6
+    },
+    "Q1 FY27": {
+     "rev": 66210,
+     "revYoY": 6.4,
+     "op": 16150,
+     "opYoY": 6.8,
+     "pat": 12480,
+     "patYoY": 7.1
+    },
+    "Q4 FY26": {
+     "rev": 64900,
+     "revYoY": 5.8,
+     "op": 15840,
+     "opYoY": 6.1,
+     "pat": 12190,
+     "patYoY": 6.5
+    }
+   }
+  },
+  {
+   "id": "hdfcbank",
+   "rank": 3,
+   "symbol": "HDFCBANK",
+   "isin": "INE040A01034",
+   "name": "HDFC Bank",
+   "macro": "Financial Services",
+   "sector": "Banks",
+   "industry": "Banks",
+   "basicIndustry": "Private Sector Bank",
+   "mcap": 1384200,
+   "q": {
+    "Q2 FY27": {
+     "rev": 88920,
+     "revYoY": 9.8,
+     "op": 26850,
+     "opYoY": 10.4,
+     "pat": 18450,
+     "patYoY": 11.6
+    },
+    "Q1 FY27": {
+     "rev": 86410,
+     "revYoY": 9.1,
+     "op": 25920,
+     "opYoY": 9.5,
+     "pat": 17620,
+     "patYoY": 10.2
+    },
+    "Q4 FY26": {
+     "rev": 84200,
+     "revYoY": 8.6,
+     "op": 25140,
+     "opYoY": 8.9,
+     "pat": 17110,
+     "patYoY": 9.4
+    }
+   }
+  },
+  {
+   "id": "bharti",
+   "rank": 4,
+   "symbol": "BHARTIARTL",
+   "isin": "INE397D01024",
+   "name": "Bharti Airtel",
+   "macro": "Telecommunication",
+   "sector": "Telecom - Services",
+   "industry": "Telecom - Services",
+   "basicIndustry": "Telecom - Cellular & Fixed line",
+   "mcap": 1012500,
+   "q": {
+    "Q2 FY27": {
+     "rev": 42890,
+     "revYoY": 14.6,
+     "op": 22410,
+     "opYoY": 17.8,
+     "pat": 4890,
+     "patYoY": 38.2
+    },
+    "Q1 FY27": {
+     "rev": 40620,
+     "revYoY": 12.4,
+     "op": 21120,
+     "opYoY": 15.2,
+     "pat": 4210,
+     "patYoY": 31.5
+    },
+    "Q4 FY26": {
+     "rev": 39110,
+     "revYoY": 10.9,
+     "op": 20180,
+     "opYoY": 13.6,
+     "pat": 3840,
+     "patYoY": 24.1
+    }
+   }
+  },
+  {
+   "id": "icicibank",
+   "rank": 5,
+   "symbol": "ICICIBANK",
+   "isin": "INE090A01021",
+   "name": "ICICI Bank",
+   "macro": "Financial Services",
+   "sector": "Banks",
+   "industry": "Banks",
+   "basicIndustry": "Private Sector Bank",
+   "mcap": 928400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 51480,
+     "revYoY": 13.4,
+     "op": 18490,
+     "opYoY": 14.2,
+     "pat": 13120,
+     "patYoY": 15.8
+    },
+    "Q1 FY27": {
+     "rev": 49820,
+     "revYoY": 12.6,
+     "op": 17790,
+     "opYoY": 13.1,
+     "pat": 12540,
+     "patYoY": 14.3
+    },
+    "Q4 FY26": {
+     "rev": 48290,
+     "revYoY": 11.9,
+     "op": 17180,
+     "opYoY": 12.4,
+     "pat": 12080,
+     "patYoY": 13.5
+    }
+   }
+  },
+  {
+   "id": "infy",
+   "rank": 6,
+   "symbol": "INFY",
+   "isin": "INE009A01021",
+   "name": "Infosys",
+   "macro": "Information Technology",
+   "sector": "IT - Software",
+   "industry": "IT - Software",
+   "basicIndustry": "Computers - Software & Consulting",
+   "mcap": 798600,
+   "q": {
+    "Q2 FY27": {
+     "rev": 43280,
+     "revYoY": 8.9,
+     "op": 9305,
+     "opYoY": 10.2,
+     "pat": 7190,
+     "patYoY": 11.4
+    },
+    "Q1 FY27": {
+     "rev": 41890,
+     "revYoY": 7.5,
+     "op": 8920,
+     "opYoY": 8.4,
+     "pat": 6820,
+     "patYoY": 9.2
+    },
+    "Q4 FY26": {
+     "rev": 40650,
+     "revYoY": 6.1,
+     "op": 8610,
+     "opYoY": 6.5,
+     "pat": 6510,
+     "patYoY": 6.9
+    }
+   }
+  },
+  {
+   "id": "sbin",
+   "rank": 7,
+   "symbol": "SBIN",
+   "isin": "INE062A01020",
+   "name": "State Bank of India",
+   "macro": "Financial Services",
+   "sector": "Banks",
+   "industry": "Banks",
+   "basicIndustry": "Public Sector Bank",
+   "mcap": 748900,
+   "q": {
+    "Q2 FY27": {
+     "rev": 129800,
+     "revYoY": 8.4,
+     "op": 29400,
+     "opYoY": 9.6,
+     "pat": 19650,
+     "patYoY": 10.9
+    },
+    "Q1 FY27": {
+     "rev": 126100,
+     "revYoY": 7.9,
+     "op": 28150,
+     "opYoY": 8.8,
+     "pat": 18720,
+     "patYoY": 9.5
+    },
+    "Q4 FY26": {
+     "rev": 123500,
+     "revYoY": 7.2,
+     "op": 27420,
+     "opYoY": 7.9,
+     "pat": 18210,
+     "patYoY": 8.4
+    }
+   }
+  },
+  {
+   "id": "hul",
+   "rank": 9,
+   "symbol": "HINDUNILVR",
+   "isin": "INE030A01027",
+   "name": "Hindustan Unilever",
+   "macro": "Fast Moving Consumer Goods",
+   "sector": "Diversified FMCG",
+   "industry": "Diversified FMCG",
+   "basicIndustry": "Diversified FMCG",
+   "mcap": 642100,
+   "q": {
+    "Q2 FY27": {
+     "rev": 16890,
+     "revYoY": 5.4,
+     "op": 3985,
+     "opYoY": 5.1,
+     "pat": 2790,
+     "patYoY": 4.8
+    },
+    "Q1 FY27": {
+     "rev": 16240,
+     "revYoY": 4.1,
+     "op": 3810,
+     "opYoY": 3.9,
+     "pat": 2680,
+     "patYoY": 3.4
+    },
+    "Q4 FY26": {
+     "rev": 15810,
+     "revYoY": 3.2,
+     "op": 3690,
+     "opYoY": 2.8,
+     "pat": 2590,
+     "patYoY": 2.1
+    }
+   }
+  },
+  {
+   "id": "itc",
+   "rank": 10,
+   "symbol": "ITC",
+   "isin": "INE154A01025",
+   "name": "ITC Limited",
+   "macro": "Fast Moving Consumer Goods",
+   "sector": "Diversified FMCG",
+   "industry": "Diversified FMCG",
+   "basicIndustry": "Diversified FMCG",
+   "mcap": 612400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 20120,
+     "revYoY": 8.1,
+     "op": 6840,
+     "opYoY": 7.8,
+     "pat": 5410,
+     "patYoY": 7.4
+    },
+    "Q1 FY27": {
+     "rev": 19450,
+     "revYoY": 7.2,
+     "op": 6520,
+     "opYoY": 6.9,
+     "pat": 5180,
+     "patYoY": 6.5
+    },
+    "Q4 FY26": {
+     "rev": 18920,
+     "revYoY": 6.4,
+     "op": 6310,
+     "opYoY": 6.2,
+     "pat": 5040,
+     "patYoY": 5.8
+    }
+   }
+  },
+  {
+   "id": "lt",
+   "rank": 12,
+   "symbol": "LT",
+   "isin": "INE018A01030",
+   "name": "Larsen & Toubro",
+   "macro": "Industrials",
+   "sector": "Construction",
+   "industry": "Construction",
+   "basicIndustry": "Civil Construction",
+   "mcap": 524600,
+   "q": {
+    "Q2 FY27": {
+     "rev": 64820,
+     "revYoY": 16.4,
+     "op": 6980,
+     "opYoY": 17.2,
+     "pat": 3940,
+     "patYoY": 18.9
+    },
+    "Q1 FY27": {
+     "rev": 61240,
+     "revYoY": 15.1,
+     "op": 6490,
+     "opYoY": 15.6,
+     "pat": 3520,
+     "patYoY": 16.2
+    },
+    "Q4 FY26": {
+     "rev": 68120,
+     "revYoY": 14.2,
+     "op": 7490,
+     "opYoY": 14.9,
+     "pat": 4420,
+     "patYoY": 15.8
+    }
+   }
+  },
+  {
+   "id": "hcltech",
+   "rank": 14,
+   "symbol": "HCLTECH",
+   "isin": "INE860A01027",
+   "name": "HCLTech",
+   "macro": "Information Technology",
+   "sector": "IT - Software",
+   "industry": "IT - Software",
+   "basicIndustry": "Computers - Software & Consulting",
+   "mcap": 498200,
+   "q": {
+    "Q2 FY27": {
+     "rev": 31120,
+     "revYoY": 9.4,
+     "op": 5910,
+     "opYoY": 11,
+     "pat": 4680,
+     "patYoY": 12.1
+    },
+    "Q1 FY27": {
+     "rev": 29840,
+     "revYoY": 8.1,
+     "op": 5580,
+     "opYoY": 8.9,
+     "pat": 4410,
+     "patYoY": 9.8
+    },
+    "Q4 FY26": {
+     "rev": 29110,
+     "revYoY": 7.4,
+     "op": 5410,
+     "opYoY": 7.7,
+     "pat": 4290,
+     "patYoY": 8.2
+    }
+   }
+  },
+  {
+   "id": "sunpharma",
+   "rank": 15,
+   "symbol": "SUNPHARMA",
+   "isin": "INE044A01036",
+   "name": "Sun Pharma",
+   "macro": "Healthcare",
+   "sector": "Pharmaceuticals & Biotech",
+   "industry": "Pharmaceuticals & Biotech",
+   "basicIndustry": "Pharmaceuticals",
+   "mcap": 462800,
+   "q": {
+    "Q2 FY27": {
+     "rev": 14650,
+     "revYoY": 12.6,
+     "op": 4395,
+     "opYoY": 15.1,
+     "pat": 3390,
+     "patYoY": 16.8
+    },
+    "Q1 FY27": {
+     "rev": 13980,
+     "revYoY": 11.4,
+     "op": 4160,
+     "opYoY": 13.8,
+     "pat": 3180,
+     "patYoY": 14.9
+    },
+    "Q4 FY26": {
+     "rev": 13420,
+     "revYoY": 10.2,
+     "op": 3920,
+     "opYoY": 11.5,
+     "pat": 2990,
+     "patYoY": 12.4
+    }
+   }
+  },
+  {
+   "id": "bajfinance",
+   "rank": 16,
+   "symbol": "BAJFINANCE",
+   "isin": "INE296A01024",
+   "name": "Bajaj Finance",
+   "macro": "Financial Services",
+   "sector": "Finance",
+   "industry": "Finance",
+   "basicIndustry": "Non Banking Financial Company (NBFC)",
+   "mcap": 452100,
+   "q": {
+    "Q2 FY27": {
+     "rev": 18940,
+     "revYoY": 22.8,
+     "op": 7950,
+     "opYoY": 20.6,
+     "pat": 4680,
+     "patYoY": 18.4
+    },
+    "Q1 FY27": {
+     "rev": 17820,
+     "revYoY": 21.4,
+     "op": 7480,
+     "opYoY": 19.2,
+     "pat": 4390,
+     "patYoY": 16.9
+    },
+    "Q4 FY26": {
+     "rev": 16990,
+     "revYoY": 20.1,
+     "op": 7110,
+     "opYoY": 18,
+     "pat": 4180,
+     "patYoY": 15.8
+    }
+   }
+  },
+  {
+   "id": "ntpc",
+   "rank": 19,
+   "symbol": "NTPC",
+   "isin": "INE733E01010",
+   "name": "NTPC",
+   "macro": "Utilities",
+   "sector": "Power",
+   "industry": "Power",
+   "basicIndustry": "Power Generation",
+   "mcap": 418500,
+   "q": {
+    "Q2 FY27": {
+     "rev": 48620,
+     "revYoY": 9.6,
+     "op": 14950,
+     "opYoY": 11.8,
+     "pat": 5890,
+     "patYoY": 14.2
+    },
+    "Q1 FY27": {
+     "rev": 46840,
+     "revYoY": 8.8,
+     "op": 14280,
+     "opYoY": 10.4,
+     "pat": 5540,
+     "patYoY": 12.6
+    },
+    "Q4 FY26": {
+     "rev": 45190,
+     "revYoY": 7.5,
+     "op": 13650,
+     "opYoY": 9.1,
+     "pat": 5210,
+     "patYoY": 10.9
+    }
+   }
+  },
+  {
+   "id": "maruti",
+   "rank": 20,
+   "symbol": "MARUTI",
+   "isin": "INE585B01010",
+   "name": "Maruti Suzuki",
+   "macro": "Consumer Discretionary",
+   "sector": "Automobiles",
+   "industry": "Automobiles",
+   "basicIndustry": "Passenger Cars & Utility Vehicles",
+   "mcap": 402100,
+   "q": {
+    "Q2 FY27": {
+     "rev": 41800,
+     "revYoY": 10.4,
+     "op": 5220,
+     "opYoY": 11.8,
+     "pat": 3940,
+     "patYoY": 12.5
+    },
+    "Q1 FY27": {
+     "rev": 39600,
+     "revYoY": 9.2,
+     "op": 4910,
+     "opYoY": 10.1,
+     "pat": 3710,
+     "patYoY": 10.8
+    },
+    "Q4 FY26": {
+     "rev": 38400,
+     "revYoY": 8.4,
+     "op": 4760,
+     "opYoY": 9.3,
+     "pat": 3580,
+     "patYoY": 9.6
+    }
+   }
+  },
+  {
+   "id": "tatamotors",
+   "rank": 21,
+   "symbol": "TATAMOTORS",
+   "isin": "INE155A01022",
+   "name": "Tata Motors",
+   "macro": "Consumer Discretionary",
+   "sector": "Automobiles",
+   "industry": "Automobiles",
+   "basicIndustry": "Passenger Cars & Utility Vehicles",
+   "mcap": 388400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 108400,
+     "revYoY": 6.2,
+     "op": 14200,
+     "opYoY": 2.1,
+     "pat": 5120,
+     "patYoY": -4.8
+    },
+    "Q1 FY27": {
+     "rev": 105200,
+     "revYoY": 5.4,
+     "op": 14100,
+     "opYoY": 4.5,
+     "pat": 5490,
+     "patYoY": 3.2
+    },
+    "Q4 FY26": {
+     "rev": 109800,
+     "revYoY": 7.9,
+     "op": 15150,
+     "opYoY": 6.4,
+     "pat": 5890,
+     "patYoY": 6.8
+    }
+   }
+  },
+  {
+   "id": "axisbank",
+   "rank": 22,
+   "symbol": "AXISBANK",
+   "isin": "INE238A01034",
+   "name": "Axis Bank",
+   "macro": "Financial Services",
+   "sector": "Banks",
+   "industry": "Banks",
+   "basicIndustry": "Private Sector Bank",
+   "mcap": 369800,
+   "q": {
+    "Q2 FY27": {
+     "rev": 36400,
+     "revYoY": 11.2,
+     "op": 11280,
+     "opYoY": 12.1,
+     "pat": 7240,
+     "patYoY": 13.4
+    },
+    "Q1 FY27": {
+     "rev": 35100,
+     "revYoY": 10.4,
+     "op": 10850,
+     "opYoY": 11,
+     "pat": 6910,
+     "patYoY": 12.1
+    },
+    "Q4 FY26": {
+     "rev": 34200,
+     "revYoY": 9.8,
+     "op": 10490,
+     "opYoY": 10.3,
+     "pat": 6680,
+     "patYoY": 11.2
+    }
+   }
+  },
+  {
+   "id": "powergrid",
+   "rank": 24,
+   "symbol": "POWERGRID",
+   "isin": "INE752E01010",
+   "name": "Power Grid Corp",
+   "macro": "Utilities",
+   "sector": "Power",
+   "industry": "Power",
+   "basicIndustry": "Power - Transmission",
+   "mcap": 318200,
+   "q": {
+    "Q2 FY27": {
+     "rev": 12480,
+     "revYoY": 7.8,
+     "op": 10610,
+     "opYoY": 8.4,
+     "pat": 4120,
+     "patYoY": 9.2
+    },
+    "Q1 FY27": {
+     "rev": 11960,
+     "revYoY": 7.1,
+     "op": 10160,
+     "opYoY": 7.6,
+     "pat": 3940,
+     "patYoY": 8.1
+    },
+    "Q4 FY26": {
+     "rev": 11820,
+     "revYoY": 6.4,
+     "op": 9980,
+     "opYoY": 6.9,
+     "pat": 3890,
+     "patYoY": 7.4
+    }
+   }
+  },
+  {
+   "id": "ultratech",
+   "rank": 25,
+   "symbol": "ULTRACEMCO",
+   "isin": "INE481G01011",
+   "name": "UltraTech Cement",
+   "macro": "Commodities",
+   "sector": "Cement & Cement Products",
+   "industry": "Cement & Cement Products",
+   "basicIndustry": "Cement & Cement Products",
+   "mcap": 314600,
+   "q": {
+    "Q2 FY27": {
+     "rev": 17420,
+     "revYoY": 8.9,
+     "op": 3140,
+     "opYoY": 10.2,
+     "pat": 1480,
+     "patYoY": 11.8
+    },
+    "Q1 FY27": {
+     "rev": 18640,
+     "revYoY": 7.4,
+     "op": 3390,
+     "opYoY": 8.9,
+     "pat": 1690,
+     "patYoY": 9.5
+    },
+    "Q4 FY26": {
+     "rev": 20120,
+     "revYoY": 6.8,
+     "op": 3780,
+     "opYoY": 7.4,
+     "pat": 1980,
+     "patYoY": 8.2
+    }
+   }
+  },
+  {
+   "id": "titan",
+   "rank": 27,
+   "symbol": "TITAN",
+   "isin": "INE280A01028",
+   "name": "Titan Company",
+   "macro": "Consumer Discretionary",
+   "sector": "Consumer Durables",
+   "industry": "Consumer Durables",
+   "basicIndustry": "Gems, Jewellery And Watches",
+   "mcap": 308900,
+   "q": {
+    "Q2 FY27": {
+     "rev": 15640,
+     "revYoY": 19.4,
+     "op": 1620,
+     "opYoY": 14.2,
+     "pat": 1090,
+     "patYoY": 15.1
+    },
+    "Q1 FY27": {
+     "rev": 14280,
+     "revYoY": 17.2,
+     "op": 1480,
+     "opYoY": 12.8,
+     "pat": 985,
+     "patYoY": 13.4
+    },
+    "Q4 FY26": {
+     "rev": 13620,
+     "revYoY": 15.8,
+     "op": 1390,
+     "opYoY": 11.5,
+     "pat": 920,
+     "patYoY": 12
+    }
+   }
+  },
+  {
+   "id": "adaniports",
+   "rank": 28,
+   "symbol": "ADANIPORTS",
+   "isin": "INE742F01042",
+   "name": "Adani Ports & SEZ",
+   "macro": "Industrials",
+   "sector": "Transport Infrastructure",
+   "industry": "Transport Infrastructure",
+   "basicIndustry": "Port & Port services",
+   "mcap": 298400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 8140,
+     "revYoY": 18.6,
+     "op": 4890,
+     "opYoY": 20.4,
+     "pat": 2780,
+     "patYoY": 24.2
+    },
+    "Q1 FY27": {
+     "rev": 7680,
+     "revYoY": 17.1,
+     "op": 4610,
+     "opYoY": 18.9,
+     "pat": 2590,
+     "patYoY": 21.8
+    },
+    "Q4 FY26": {
+     "rev": 7340,
+     "revYoY": 15.9,
+     "op": 4420,
+     "opYoY": 17.2,
+     "pat": 2410,
+     "patYoY": 19.6
+    }
+   }
+  },
+  {
+   "id": "trent",
+   "rank": 104,
+   "symbol": "TRENT",
+   "isin": "INE849A01020",
+   "name": "Trent Limited",
+   "macro": "Consumer Discretionary",
+   "sector": "Retailing",
+   "industry": "Retailing",
+   "basicIndustry": "Speciality Retail",
+   "mcap": 99400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 5280,
+     "revYoY": 36.4,
+     "op": 895,
+     "opYoY": 41.5,
+     "pat": 492,
+     "patYoY": 48.2
+    },
+    "Q1 FY27": {
+     "rev": 4890,
+     "revYoY": 34.1,
+     "op": 820,
+     "opYoY": 38.8,
+     "pat": 445,
+     "patYoY": 44
+    },
+    "Q4 FY26": {
+     "rev": 4420,
+     "revYoY": 31.8,
+     "op": 710,
+     "opYoY": 34.2,
+     "pat": 380,
+     "patYoY": 39.2
+    }
+   }
+  },
+  {
+   "id": "zomato",
+   "rank": 108,
+   "symbol": "ZOMATO",
+   "isin": "INE758T01015",
+   "name": "Zomato / Eternal",
+   "macro": "Consumer Discretionary",
+   "sector": "Retailing",
+   "industry": "Retailing",
+   "basicIndustry": "E-Retail / E-Commerce",
+   "mcap": 96200,
+   "q": {
+    "Q2 FY27": {
+     "rev": 6180,
+     "revYoY": 44.2,
+     "op": 490,
+     "opYoY": 55.1,
+     "pat": 385,
+     "patYoY": 68.4
+    },
+    "Q1 FY27": {
+     "rev": 5490,
+     "revYoY": 41.8,
+     "op": 405,
+     "opYoY": 49.4,
+     "pat": 310,
+     "patYoY": 61.2
+    },
+    "Q4 FY26": {
+     "rev": 4920,
+     "revYoY": 38.5,
+     "op": 350,
+     "opYoY": 44,
+     "pat": 265,
+     "patYoY": 54
+    }
+   }
+  },
+  {
+   "id": "hal",
+   "rank": 110,
+   "symbol": "HAL",
+   "isin": "INE066F01020",
+   "name": "Hindustan Aeronautics",
+   "macro": "Industrials",
+   "sector": "Aerospace & Defense",
+   "industry": "Aerospace & Defense",
+   "basicIndustry": "Aerospace & Defense",
+   "mcap": 94500,
+   "q": {
+    "Q2 FY27": {
+     "rev": 7180,
+     "revYoY": 18.2,
+     "op": 2110,
+     "opYoY": 19.1,
+     "pat": 1790,
+     "patYoY": 20.5
+    },
+    "Q1 FY27": {
+     "rev": 6450,
+     "revYoY": 16.4,
+     "op": 1870,
+     "opYoY": 17.2,
+     "pat": 1610,
+     "patYoY": 18.1
+    },
+    "Q4 FY26": {
+     "rev": 8120,
+     "revYoY": 15.8,
+     "op": 2350,
+     "opYoY": 16.5,
+     "pat": 2040,
+     "patYoY": 17.4
+    }
+   }
+  },
+  {
+   "id": "bel",
+   "rank": 114,
+   "symbol": "BEL",
+   "isin": "INE263A01024",
+   "name": "Bharat Electronics",
+   "macro": "Industrials",
+   "sector": "Aerospace & Defense",
+   "industry": "Aerospace & Defense",
+   "basicIndustry": "Aerospace & Defense",
+   "mcap": 92800,
+   "q": {
+    "Q2 FY27": {
+     "rev": 5640,
+     "revYoY": 21.4,
+     "op": 1635,
+     "opYoY": 23.6,
+     "pat": 1320,
+     "patYoY": 25.8
+    },
+    "Q1 FY27": {
+     "rev": 5180,
+     "revYoY": 19.2,
+     "op": 1460,
+     "opYoY": 20.8,
+     "pat": 1180,
+     "patYoY": 22.4
+    },
+    "Q4 FY26": {
+     "rev": 6420,
+     "revYoY": 18.6,
+     "op": 1820,
+     "opYoY": 19.9,
+     "pat": 1510,
+     "patYoY": 21.5
+    }
+   }
+  },
+  {
+   "id": "dixon",
+   "rank": 118,
+   "symbol": "DIXON",
+   "isin": "INE935N01020",
+   "name": "Dixon Technologies",
+   "macro": "Consumer Discretionary",
+   "sector": "Consumer Durables",
+   "industry": "Consumer Durables",
+   "basicIndustry": "Consumer Electronics",
+   "mcap": 90400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 12840,
+     "revYoY": 38.2,
+     "op": 514,
+     "opYoY": 41.2,
+     "pat": 365,
+     "patYoY": 44.5
+    },
+    "Q1 FY27": {
+     "rev": 11210,
+     "revYoY": 34,
+     "op": 448,
+     "opYoY": 36.4,
+     "pat": 312,
+     "patYoY": 39.1
+    },
+    "Q4 FY26": {
+     "rev": 10420,
+     "revYoY": 29.8,
+     "op": 416,
+     "opYoY": 31.2,
+     "pat": 284,
+     "patYoY": 33.8
+    }
+   }
+  },
+  {
+   "id": "persistent",
+   "rank": 124,
+   "symbol": "PERSISTENT",
+   "isin": "INE262H01021",
+   "name": "Persistent Systems",
+   "macro": "Information Technology",
+   "sector": "IT - Software",
+   "industry": "IT - Software",
+   "basicIndustry": "Computers - Software & Consulting",
+   "mcap": 86500,
+   "q": {
+    "Q2 FY27": {
+     "rev": 3420,
+     "revYoY": 22.4,
+     "op": 582,
+     "opYoY": 24.1,
+     "pat": 415,
+     "patYoY": 26.8
+    },
+    "Q1 FY27": {
+     "rev": 3180,
+     "revYoY": 20.1,
+     "op": 540,
+     "opYoY": 21.5,
+     "pat": 382,
+     "patYoY": 23.4
+    },
+    "Q4 FY26": {
+     "rev": 2990,
+     "revYoY": 18.8,
+     "op": 505,
+     "opYoY": 19.8,
+     "pat": 356,
+     "patYoY": 21.2
+    }
+   }
+  },
+  {
+   "id": "solarinds",
+   "rank": 132,
+   "symbol": "SOLARINDS",
+   "isin": "INE343H01029",
+   "name": "Solar Industries",
+   "macro": "Commodities",
+   "sector": "Chemicals & Petrochemicals",
+   "industry": "Chemicals & Petrochemicals",
+   "basicIndustry": "Explosives",
+   "mcap": 79800,
+   "q": {
+    "Q2 FY27": {
+     "rev": 2180,
+     "revYoY": 26.4,
+     "op": 545,
+     "opYoY": 29.2,
+     "pat": 348,
+     "patYoY": 32.1
+    },
+    "Q1 FY27": {
+     "rev": 1980,
+     "revYoY": 23.8,
+     "op": 492,
+     "opYoY": 26.1,
+     "pat": 312,
+     "patYoY": 28.4
+    },
+    "Q4 FY26": {
+     "rev": 1860,
+     "revYoY": 21.2,
+     "op": 462,
+     "opYoY": 23.5,
+     "pat": 290,
+     "patYoY": 25.2
+    }
+   }
+  },
+  {
+   "id": "kalyan",
+   "rank": 146,
+   "symbol": "KALYANKJIL",
+   "isin": "INE303R01014",
+   "name": "Kalyan Jewellers",
+   "macro": "Consumer Discretionary",
+   "sector": "Consumer Durables",
+   "industry": "Consumer Durables",
+   "basicIndustry": "Gems, Jewellery And Watches",
+   "mcap": 68400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 6840,
+     "revYoY": 28.4,
+     "op": 410,
+     "opYoY": 24.2,
+     "pat": 218,
+     "patYoY": 29.5
+    },
+    "Q1 FY27": {
+     "rev": 6210,
+     "revYoY": 25.8,
+     "op": 372,
+     "opYoY": 21.9,
+     "pat": 196,
+     "patYoY": 26.1
+    },
+    "Q4 FY26": {
+     "rev": 5840,
+     "revYoY": 22.4,
+     "op": 348,
+     "opYoY": 19.4,
+     "pat": 178,
+     "patYoY": 23
+    }
+   }
+  },
+  {
+   "id": "tiindia",
+   "rank": 152,
+   "symbol": "TIINDIA",
+   "isin": "INE974X01010",
+   "name": "Tube Investments",
+   "macro": "Industrials",
+   "sector": "Auto Components",
+   "industry": "Auto Components",
+   "basicIndustry": "Auto Components & Equipments",
+   "mcap": 64200,
+   "q": {
+    "Q2 FY27": {
+     "rev": 5120,
+     "revYoY": 14.2,
+     "op": 562,
+     "opYoY": 12.8,
+     "pat": 342,
+     "patYoY": 13.4
+    },
+    "Q1 FY27": {
+     "rev": 4860,
+     "revYoY": 13.1,
+     "op": 534,
+     "opYoY": 11.6,
+     "pat": 320,
+     "patYoY": 12.1
+    },
+    "Q4 FY26": {
+     "rev": 4640,
+     "revYoY": 11.8,
+     "op": 508,
+     "opYoY": 10.4,
+     "pat": 302,
+     "patYoY": 10.9
+    }
+   }
+  },
+  {
+   "id": "supremeind",
+   "rank": 164,
+   "symbol": "SUPREMEIND",
+   "isin": "INE195A01028",
+   "name": "Supreme Industries",
+   "macro": "Industrials",
+   "sector": "Industrial Products",
+   "industry": "Industrial Products",
+   "basicIndustry": "Plastic Products - Industrial",
+   "mcap": 58900,
+   "q": {
+    "Q2 FY27": {
+     "rev": 2890,
+     "revYoY": 16.4,
+     "op": 448,
+     "opYoY": 18.2,
+     "pat": 312,
+     "patYoY": 19.8
+    },
+    "Q1 FY27": {
+     "rev": 2740,
+     "revYoY": 14.8,
+     "op": 420,
+     "opYoY": 16.1,
+     "pat": 294,
+     "patYoY": 17.2
+    },
+    "Q4 FY26": {
+     "rev": 3120,
+     "revYoY": 13.5,
+     "op": 482,
+     "opYoY": 14.9,
+     "pat": 340,
+     "patYoY": 15.8
+    }
+   }
+  },
+  {
+   "id": "kaynes",
+   "rank": 268,
+   "symbol": "KAYNES",
+   "isin": "INE918Z01012",
+   "name": "Kaynes Technology",
+   "macro": "Industrials",
+   "sector": "Industrial Manufacturing",
+   "industry": "Industrial Manufacturing",
+   "basicIndustry": "Electronic Manufacturing",
+   "mcap": 28400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 840,
+     "revYoY": 48.5,
+     "op": 128,
+     "opYoY": 52.1,
+     "pat": 98,
+     "patYoY": 56.2
+    },
+    "Q1 FY27": {
+     "rev": 720,
+     "revYoY": 44.2,
+     "op": 108,
+     "opYoY": 47.5,
+     "pat": 82,
+     "patYoY": 51
+    },
+    "Q4 FY26": {
+     "rev": 680,
+     "revYoY": 41,
+     "op": 102,
+     "opYoY": 43.2,
+     "pat": 76,
+     "patYoY": 46.8
+    }
+   }
+  },
+  {
+   "id": "kpit",
+   "rank": 276,
+   "symbol": "KPITTECH",
+   "isin": "INE04I401011",
+   "name": "KPIT Technologies",
+   "macro": "Information Technology",
+   "sector": "IT - Software",
+   "industry": "IT - Software",
+   "basicIndustry": "Computers - Software & Consulting",
+   "mcap": 26900,
+   "q": {
+    "Q2 FY27": {
+     "rev": 1680,
+     "revYoY": 18.4,
+     "op": 342,
+     "opYoY": 19.6,
+     "pat": 245,
+     "patYoY": 21.2
+    },
+    "Q1 FY27": {
+     "rev": 1540,
+     "revYoY": 17.2,
+     "op": 314,
+     "opYoY": 18.4,
+     "pat": 224,
+     "patYoY": 19.8
+    },
+    "Q4 FY26": {
+     "rev": 1460,
+     "revYoY": 16.1,
+     "op": 296,
+     "opYoY": 17.1,
+     "pat": 210,
+     "patYoY": 18.2
+    }
+   }
+  },
+  {
+   "id": "angelone",
+   "rank": 294,
+   "symbol": "ANGELONE",
+   "isin": "INE732I01013",
+   "name": "Angel One",
+   "macro": "Financial Services",
+   "sector": "Capital Markets",
+   "industry": "Capital Markets",
+   "basicIndustry": "Stockbroking & Allied",
+   "mcap": 24100,
+   "q": {
+    "Q2 FY27": {
+     "rev": 1640,
+     "revYoY": 31.2,
+     "op": 620,
+     "opYoY": 28.4,
+     "pat": 428,
+     "patYoY": 33.5
+    },
+    "Q1 FY27": {
+     "rev": 1510,
+     "revYoY": 27.8,
+     "op": 568,
+     "opYoY": 25.1,
+     "pat": 389,
+     "patYoY": 29.2
+    },
+    "Q4 FY26": {
+     "rev": 1420,
+     "revYoY": 24.5,
+     "op": 532,
+     "opYoY": 22.4,
+     "pat": 362,
+     "patYoY": 26
+    }
+   }
+  },
+  {
+   "id": "amber",
+   "rank": 312,
+   "symbol": "AMBER",
+   "isin": "INE371P01015",
+   "name": "Amber Enterprises",
+   "macro": "Consumer Discretionary",
+   "sector": "Consumer Durables",
+   "industry": "Consumer Durables",
+   "basicIndustry": "Consumer Electronics",
+   "mcap": 21800,
+   "q": {
+    "Q2 FY27": {
+     "rev": 2180,
+     "revYoY": 32.4,
+     "op": 168,
+     "opYoY": 36.2,
+     "pat": 64,
+     "patYoY": 42.8
+    },
+    "Q1 FY27": {
+     "rev": 2410,
+     "revYoY": 29.8,
+     "op": 192,
+     "opYoY": 33.1,
+     "pat": 78,
+     "patYoY": 39.4
+    },
+    "Q4 FY26": {
+     "rev": 2840,
+     "revYoY": 26.2,
+     "op": 224,
+     "opYoY": 29.5,
+     "pat": 92,
+     "patYoY": 34.1
+    }
+   }
+  },
+  {
+   "id": "datapattns",
+   "rank": 348,
+   "symbol": "DATAPATTNS",
+   "isin": "INE0IX101010",
+   "name": "Data Patterns",
+   "macro": "Industrials",
+   "sector": "Aerospace & Defense",
+   "industry": "Aerospace & Defense",
+   "basicIndustry": "Aerospace & Defense",
+   "mcap": 16800,
+   "q": {
+    "Q2 FY27": {
+     "rev": 210,
+     "revYoY": 38.2,
+     "op": 88,
+     "opYoY": 40.4,
+     "pat": 66,
+     "patYoY": 42.1
+    },
+    "Q1 FY27": {
+     "rev": 182,
+     "revYoY": 34,
+     "op": 74,
+     "opYoY": 36.2,
+     "pat": 55,
+     "patYoY": 38.5
+    },
+    "Q4 FY26": {
+     "rev": 196,
+     "revYoY": 31.5,
+     "op": 80,
+     "opYoY": 33.8,
+     "pat": 60,
+     "patYoY": 35.2
+    }
+   }
+  },
+  {
+   "id": "syrma",
+   "rank": 412,
+   "symbol": "SYRMA",
+   "isin": "INE0DYJ01015",
+   "name": "Syrma SGS Tech",
+   "macro": "Industrials",
+   "sector": "Industrial Manufacturing",
+   "industry": "Industrial Manufacturing",
+   "basicIndustry": "Electronic Manufacturing",
+   "mcap": 12400,
+   "q": {
+    "Q2 FY27": {
+     "rev": 1120,
+     "revYoY": 34.2,
+     "op": 89,
+     "opYoY": 31.5,
+     "pat": 52,
+     "patYoY": 29.8
+    },
+    "Q1 FY27": {
+     "rev": 980,
+     "revYoY": 30.4,
+     "op": 76,
+     "opYoY": 27.2,
+     "pat": 42,
+     "patYoY": 24.1
+    },
+    "Q4 FY26": {
+     "rev": 920,
+     "revYoY": 26.8,
+     "op": 71,
+     "opYoY": 22.4,
+     "pat": 38,
+     "patYoY": 19.5
+    }
+   }
+  }
+ ]
+}
